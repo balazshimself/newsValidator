@@ -1,11 +1,80 @@
 <!doctype html>
 <html>
   <head>
-    <title>My Sidepanel</title>
+    <meta charset="utf-8" />
+    <title>News extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="sidepanel.css" />
   </head>
   <body>
-    <h1>All sites sidepanel extension</h1>
-    <p>This side panel is enabled on all sites</p>
+    <main id="app">
+      <p id="status" class="status">Extracting article…</p>
+      <article id="article" hidden>
+        <header>
+          <h1 id="title"></h1>
+          <p id="meta" class="meta"></p>
+        </header>
+        <img id="hero" class="hero" alt="" hidden />
+        <p id="excerpt" class="excerpt" hidden></p>
+        <section id="summary" class="summary" hidden>
+          <h2 class="section-title">Summary</h2>
+          <p id="summary-text"></p>
+          <p id="summary-status" class="subtle"></p>
+        </section>
+        <section id="emotion" class="emotion" hidden>
+          <h2 class="section-title">Emotional language</h2>
+          <div class="emotion-header">
+            <span id="emotion-tone" class="tone-badge"></span>
+            <div class="harshness-bar"><div id="emotion-harshness-fill"></div></div>
+            <span id="emotion-harshness-label" class="subtle"></span>
+          </div>
+          <p id="emotion-reason"></p>
+          <ul id="emotion-examples" class="examples"></ul>
+          <p id="emotion-status" class="subtle"></p>
+        </section>
+        <section id="trust" class="trust" hidden>
+          <h2 class="section-title">Trust score</h2>
+          <div class="trust-header">
+            <div id="trust-score" class="score-circle"></div>
+            <div class="trust-chips">
+              <span id="trust-source-chip" class="chip"></span>
+              <span id="trust-factual-chip" class="chip"></span>
+            </div>
+          </div>
+          <p id="trust-reasoning"></p>
+          <details class="trust-details">
+            <summary class="subtle">Details</summary>
+            <p><strong>Source:</strong> <span id="trust-source-notes"></span></p>
+            <p><strong>Factual basis:</strong> <span id="trust-factual-notes"></span></p>
+          </details>
+          <p id="trust-status" class="subtle"></p>
+        </section>
+        <section id="gallery" class="gallery" hidden>
+          <h2 class="section-title">Images</h2>
+          <div id="gallery-items"></div>
+        </section>
+        <section id="keywords" class="keywords" hidden>
+          <h2 class="section-title">Keywords</h2>
+          <div id="keyword-chips" class="chips"></div>
+          <p id="keyword-status" class="subtle"></p>
+        </section>
+        <section id="related" class="related" hidden>
+          <h2 class="section-title">Related articles</h2>
+          <ul id="related-list"></ul>
+          <p id="related-status" class="subtle"></p>
+        </section>
+      </article>
+    </main>
+    <script src="config.local.js"></script>
+    <script src="lib/keyword-generator.js"></script>
+    <script src="lib/newsapi-client.js"></script>
+    <script src="lib/article-analyzer.js"></script>
+    <script src="lib/trust-analyzer.js"></script>
     <script src="sidepanel.js"></script>
   </body>
 </html>
