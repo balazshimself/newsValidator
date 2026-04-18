@@ -13,9 +13,6 @@ const els = {
   title: document.getElementById("title"),
   meta: document.getElementById("meta"),
   hero: document.getElementById("hero"),
-  excerpt: document.getElementById("excerpt"),
-  gallery: document.getElementById("gallery"),
-  galleryItems: document.getElementById("gallery-items"),
   keywords: document.getElementById("keywords"),
   keywordChips: document.getElementById("keyword-chips"),
   keywordStatus: document.getElementById("keyword-status"),
@@ -79,29 +76,6 @@ const renderMeta = (result) => {
     els.meta.appendChild(document.createTextNode(part));
   });
   els.meta.hidden = parts.length === 0;
-};
-
-const renderGallery = (images) => {
-  els.galleryItems.textContent = "";
-  if (!images.length) {
-    els.gallery.hidden = true;
-    return;
-  }
-  for (const img of images) {
-    const fig = document.createElement("figure");
-    const el = document.createElement("img");
-    el.src = img.src;
-    el.alt = img.alt || "";
-    el.loading = "lazy";
-    fig.appendChild(el);
-    if (img.alt) {
-      const cap = document.createElement("figcaption");
-      cap.textContent = img.alt;
-      fig.appendChild(cap);
-    }
-    els.galleryItems.appendChild(fig);
-  }
-  els.gallery.hidden = false;
 };
 
 const renderChips = (keywords, entities) => {
@@ -323,13 +297,6 @@ const render = (result) => {
     els.hero.removeAttribute("src");
     els.hero.hidden = true;
   }
-  if (result.excerpt) {
-    els.excerpt.textContent = result.excerpt;
-    els.excerpt.hidden = false;
-  } else {
-    els.excerpt.hidden = true;
-  }
-  renderGallery(result.bodyImages || []);
   els.status.hidden = true;
   els.article.hidden = false;
 };
